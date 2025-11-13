@@ -8,6 +8,7 @@ export const HomeScreen: React.FC = () => {
   const [valor, setValor] = useState(1);
   const [rolando, setRolando] = useState(false);
 
+  // Configurar acelerômetro
   useEffect(() => {
     const subscription = iniciarAcelerometro(
       () => setRolando(true),
@@ -21,6 +22,7 @@ export const HomeScreen: React.FC = () => {
     return () => subscription.remove();
   }, []);
 
+  // Rolar manualmente ao tocar
   const rolarManual = () => {
     setRolando(true);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
